@@ -1,0 +1,395 @@
+
+/* GENERAL STYLE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F5F5EB;
+    color: #59634F;
+    font-family: Georgia, serif;
+    line-height: 1.8;
+}
+
+/* NAVIGATION BAR */
+
+header {
+    background-color: #DCE4D2;
+    padding: 20px;
+    border-bottom: 1px solid #B8C5A9;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    color: #657653;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+nav ul li a {
+    color: #59634F;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    color: #82936D;
+}
+
+/* MAIN CONTENT */
+
+main {
+    width: 85%;
+    margin: 40px auto;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    color: #657653;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+/* HOME PAGE */
+
+.home-box {
+    background-color: #E4E9DC;
+    padding: 40px 20px;
+    border-radius: 20px;
+}
+
+.home-box img {
+    width: 500px;
+    max-width: 90%;
+    border: 8px solid #FFFDF5;
+    margin: 25px auto;
+}
+
+.about-button,
+main a {
+    display: inline-block;
+    background-color: #82936D;
+    color: white;
+    padding: 10px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+.about-button:hover,
+main a:hover {
+    background-color: #657653;
+}
+
+/* ABOUT PAGE */
+
+.baby {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background-color: #E4E9DC;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 20px;
+}
+
+.baby img {
+    width: 230px;
+    border: 8px solid #FFFDF5;
+}
+
+.baby h2 {
+    color: #657653;
+}
+
+.baby p {
+    text-align: left;
+}
+
+/* PROJECTS PAGE */
+
+main h2 {
+    margin-top: 25px;
+}
+
+main h2 + p {
+    margin-bottom: 15px;
+}
+
+/* CONTACT PAGE */
+
+.contact {
+    background-color: #E4E9DC;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.contact-info {
+    margin: 25px 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+}
+
+input, textarea {
+    padding: 12px;
+    border: 1px solid #B8C5A9;
+    border-radius: 10px;
+    font-family: Georgia, serif;
+    background-color: #FFFDF5;
+}
+
+button {
+    background-color: #82936D;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #657653;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #DCE4D2;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    main {
+        width: 92%;
+    }
+
+    .baby {
+        flex-direction: column;
+    }
+
+    .baby img {
+        width: 200px;
+        max-width: 100%;
+    }
+
+    .baby p {
+        text-align: center;
+    }
+
+    .home-box {
+        padding: 25px 15px;
+    }
+
+    .contact {
+        padding: 20px;
+    }
+}
+
+/* EDUCATION SECTION */
+
+.education {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #E4E9DC;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+.education img {
+    width: 200px;
+    border: 8px solid #FFFDF5;
+    margin-bottom: 15px;
+}
+
+.education h3 {
+    color: #657653;
+}
+
+.education p {
+    text-align: center;
+}
+
+/* WHAT I'M LEARNING */
+
+.learning {
+    background-color: #E4E9DC;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 20px;
+}
+
+.learning-item {
+    background-color: #FFFDF5;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 15px;
+}
+
+.learning-item h3 {
+    color: #657653;
+}
+
+/* THINGS I LOVE */
+
+.hobbies {
+    background-color: #E4E9DC;
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 20px;
+}
+
+.hobby-item {
+    background-color: #F5F5EB;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #B8C5A9;
+    border-radius: 15px;
+}
+
+.hobby-item h3 {
+    color: #657653;
+}
+
+.hobby-item span {
+    color: #82936D;
+    font-style: italic;
+    font-size: 14px;
+}
+
+/* PROJECTS PAGE */
+
+.project-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.project-card {
+    background-color: #E4E9DC;
+    width: 45%;
+    padding: 25px;
+    border: 2px solid #B8C5A9;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.project-card h2 {
+    color: #657653;
+    font-size: 21px;
+}
+
+.project-number {
+    color: #82936D;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.tools {
+    display: inline-block;
+    background-color: #FFFDF5;
+    color: #657653;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.project-note {
+    color: #82936D;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.project-card:hover {
+    background-color: #EDF0E6;
+}
+
+.ending {
+    margin-top: 40px;
+    font-style: italic;
+}
+
+/* PROJECTS ON SMALLER SCREENS */
+
+@media (max-width: 600px) {
+    .project-card {
+        width: 100%;
+    }
+}
+
+/* THANK YOU PAGE */
+
+.thank-you {
+    background-color: #E4E9DC;
+    border: 2px solid #B8C5A9;
+    border-radius: 25px;
+    padding: 45px 30px;
+    max-width: 650px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.thank-you h1 {
+    font-size: 38px;
+    color: #657653;
+}
+
+.thank-you h2 {
+    color: #657653;
+}
+
+.thank-you-decoration {
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.thank-you-note {
+    color: #82936D;
+    font-style: italic;
+}
+
+.thank-you a {
+    display: inline-block;
+    background-color: #82936D;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 15px;
+}
