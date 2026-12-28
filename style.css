@@ -819,3 +819,192 @@ body.dark-mode .theme-button {
     background-color: #F5F5EB;
     color: #343D31;
 }
+
+/* =================================
+   FIXED LAYERED PHOTO SLIDESHOW
+================================= */
+
+.photo-gallery {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 22px 18px;
+    background-color: #E4E9DC;
+    border: 1px solid #B8C5A9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.slideshow {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: 340px;
+    margin: 15px auto;
+    isolation: isolate;
+}
+
+.stack-photo {
+    position: absolute;
+    top: 50%;
+    width: 220px;
+    height: 270px;
+    object-fit: cover;
+    border: 5px solid #FFFDF5;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(40, 55, 35, 0.15);
+    pointer-events: none;
+}
+
+.left-photo {
+    left: 20px;
+    transform: translateY(-50%) rotate(-9deg);
+    z-index: 1;
+}
+
+.right-photo {
+    right: 20px;
+    transform: translateY(-50%) rotate(9deg);
+    z-index: 1;
+}
+
+.main-photo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 260px;
+    height: 290px;
+    object-fit: contain;
+    background-color: #FFFDF5;
+    padding: 5px;
+    border: 5px solid #FFFDF5;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(40, 55, 35, 0.18);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 2;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.slide-arrow {
+    position: absolute;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #657653;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    z-index: 5;
+    transform: translateY(-50%);
+    touch-action: manipulation;
+}
+
+.slide-arrow:hover {
+    background-color: #82936D;
+}
+
+.left-arrow {
+    left: 0;
+}
+
+.right-arrow {
+    right: 0;
+}
+
+.photo-exit {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.94);
+}
+
+.photo-enter {
+    animation: photoEnter 0.3s ease;
+}
+
+@keyframes photoEnter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* MOBILE SLIDESHOW */
+
+@media (max-width: 600px) {
+    .photo-gallery {
+        padding: 15px 5px;
+    }
+
+    .slideshow {
+        width: 100%;
+        max-width: 340px;
+        height: 280px;
+    }
+
+    .main-photo {
+        width: 210px;
+        height: 240px;
+    }
+
+    .stack-photo {
+        width: 155px;
+        height: 205px;
+    }
+
+    .left-photo {
+        left: 8px;
+    }
+
+    .right-photo {
+        right: 8px;
+    }
+
+    .slide-arrow {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 360px) {
+    .slideshow {
+        max-width: 300px;
+        height: 250px;
+    }
+
+    .main-photo {
+        width: 185px;
+        height: 215px;
+    }
+
+    .stack-photo {
+        width: 125px;
+        height: 175px;
+    }
+}
+
+/* HOMEPAGE DARK MODE */
+
+body.dark-mode .home-intro,
+body.dark-mode .home-about {
+    color: #F5F5EB;
+}
+
+body.dark-mode .home-intro h1,
+body.dark-mode .home-about h2 {
+    color: #DCE4D2;
+}
+
+body.dark-mode .photo-gallery {
+    background-color: #343D31;
+    border-color: #59634F;
+}
