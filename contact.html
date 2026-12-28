@@ -1,6 +1,6 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 
 <head>
     <meta charset="UTF-8">
@@ -9,15 +9,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-
 <body>
 
-
-    <!-- Navigation -->
+    <!-- Header -->
     <header>
         <nav>
-            <h2 class="logo">My Portfolio ♡</h2>
-
+            <h2>My Portfolio ♡</h2>
 
             <ul>
                 <li><a href="index.html">Home</a></li>
@@ -25,80 +22,107 @@
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
+
+            <button id="theme-toggle" class="theme-button">
+                🌙 Dark Mode
+            </button>
         </nav>
     </header>
 
-
-    <!-- Contact Section -->
+    <!-- Main Content -->
     <main>
 
+        <section class="contact-section">
 
-        <section class="contact">
-
-
-            <h1>Let's Keep in Touch ♡</h1>
-
+            <h1>Get in Touch ♡</h1>
 
             <p>
-                Thank you for visiting my portfolio!
-                If you would like to connect with me,
-                feel free to send me a message.
+                Have a question, suggestion, or just want to say hello?
+                I would love to hear from you!
             </p>
-
-
-            <!-- Contact Information -->
-            <div class="contact-info">
-
-
-                <h2>Contact Information</h2>
-                <p>♡ Email: s25101322@stu.edu.tw</p>
-                <p>♡ Location: Kaohsiung, Taiwan</p>
-                <p>♡ 學校地址：82445 高雄市燕巢區橫山路59號</p>
-
-
-            </div>
-
 
             <!-- Contact Form -->
             <form action="https://api.web3forms.com/submit" method="POST">
 
                 <input type="hidden" name="access_key" value="5f84a601-d01b-4101-87d8-c2bef593cb64">
+
+                <input type="hidden" name="subject"
+                    value="New Message from My Portfolio">
+
                 <input type="hidden" name="redirect"
-                value="https://s25101322-mochi.github.io/my-personal-portfolio/thank-you.html">
-                
+                    value="https://s25101322-mochi.github.io/my-personal-portfolio/thank-you.html">
+
+                <!-- Name -->
                 <label for="name">Your Name</label>
-                <input type="text" id="name" name="name"
-                    placeholder="Enter your name" required>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required>
 
-
+                <!-- Email -->
                 <label for="email">Your Email</label>
-                <input type="email" id="email" name="email"
-                    placeholder="Enter your email" required>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
 
-
+                <!-- Message -->
                 <label for="message">Your Message</label>
-                <textarea id="message" name="message"
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="6"
                     placeholder="Write your message here..."
-                    rows="5" required></textarea>
+                    required></textarea>
 
-
+                <!-- Submit Button -->
                 <button type="submit">Send Message ♡</button>
-
 
             </form>
 
-
         </section>
 
-
     </main>
-
 
     <!-- Footer -->
     <footer>
         <p>Made with ♡ by 尚子欣 | 2026</p>
     </footer>
 
+    <!-- Light and Dark Mode -->
+    <script>
+        const themeButton = document.getElementById("theme-toggle");
+
+        if (localStorage.getItem("theme") === "dark") {
+            document.body.classList.add("dark-mode");
+        }
+
+        function updateThemeButton() {
+            if (document.body.classList.contains("dark-mode")) {
+                themeButton.textContent = "☀️ Light Mode";
+            } else {
+                themeButton.textContent = "🌙 Dark Mode";
+            }
+        }
+
+        updateThemeButton();
+
+        themeButton.addEventListener("click", function() {
+            document.body.classList.toggle("dark-mode");
+
+            if (document.body.classList.contains("dark-mode")) {
+                localStorage.setItem("theme", "dark");
+            } else {
+                localStorage.setItem("theme", "light");
+            }
+
+            updateThemeButton();
+        });
+    </script>
 
 </body>
 </html>

@@ -1,6 +1,6 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
-
 
 <head>
     <meta charset="UTF-8">
@@ -9,15 +9,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-
 <body>
-
 
     <!-- Navigation -->
     <header>
         <nav>
             <h2>My Portfolio ♡</h2>
-
 
             <ul>
                 <li><a href="index.html">Home</a></li>
@@ -30,26 +27,84 @@
 
 
     <!-- Home Page -->
-    <main>
+    <main class="home-page">
+
+        <!-- Introduction -->
+        <section class="home-intro">
+
+            <p class="small-heading">WELCOME TO MY PERSONAL SPACE</p>
+
+            <h1>大家好，我是尚子欣！♡</h1>
+
+            <p class="welcome-text">
+                Welcome to my little corner of the internet.
+                A place where creativity, memories, and little
+                pieces of my journey come together.
+            </p>
+
+        </section>
 
 
-        <h1>大家好，我是尚子欣！♡</h1>
+        <!-- Photo Gallery -->
+        <section class="photo-gallery">
+
+            <div class="slideshow">
+
+                <!-- Left Photo -->
+                <img id="left-photo"
+                    class="stack-photo left-photo"
+                    src="images/img16.jpeg"
+                    alt="Previous memory">
+
+                <!-- Right Photo -->
+                <img id="right-photo"
+                    class="stack-photo right-photo"
+                    src="images/img3.jpeg"
+                    alt="Next memory">
+
+                <!-- Main Photo -->
+                <img id="gallery-photo"
+                    class="main-photo"
+                    src="images/profile-collage.png"
+                    alt="Stephanie's photo collection"
+                    onclick="changePhoto(1)">
+
+                <!-- Previous Button -->
+                <button class="slide-arrow left-arrow"
+                    onclick="changePhoto(-1)"
+                    aria-label="Previous photo">
+                    &#10094;
+                </button>
+
+                <!-- Next Button -->
+                <button class="slide-arrow right-arrow"
+                    onclick="changePhoto(1)"
+                    aria-label="Next photo">
+                    &#10095;
+                </button>
+
+            </div>
+
+        </section>
 
 
-        <p>Welcome to my little corner of the internet. ✿</p>
+        <!-- Get to Know Me -->
+        <section class="home-about">
 
+            <p class="small-heading">GET TO KNOW ME</p>
 
-        <img src="images/profile-collage.png" alt="My photo collage" width="400">
+            <h2>A Little More About Me ୨୧</h2>
 
+            <p>
+                Curious about my story, interests, personality,
+                and the things that make me who I am?
+            </p>
 
-        <h2>୨୧ Get to Know Me ୨୧</h2>
+            <a href="about.html" class="home-button">
+                Explore My Story ♡
+            </a>
 
-
-        <p>Curious about my story, interests, and personality?</p>
-
-
-        <a href="about.html">🌷 Get to Know Me ♡</a>
-
+        </section>
 
     </main>
 
@@ -60,5 +115,84 @@
     </footer>
 
 
+    <!-- Slideshow JavaScript -->
+    <script>
+
+        const photos = [
+            "images/profile-collage.png",
+            "images/img3.jpeg",
+            "images/img4.jpeg",
+            "images/img6.jpeg",
+            "images/img9.jpeg",
+            "images/img12.jpeg",
+            "images/img16.jpeg"
+        ];
+
+        let currentPhoto = 0;
+        let isAnimating = false;
+
+        function changePhoto(direction) {
+
+            if (isAnimating) return;
+
+            isAnimating = true;
+
+            const mainPhoto =
+                document.getElementById("gallery-photo");
+
+            const leftPhoto =
+                document.getElementById("left-photo");
+
+            const rightPhoto =
+                document.getElementById("right-photo");
+
+
+            // Move to the next or previous picture
+            currentPhoto =
+                (currentPhoto + direction + photos.length) % photos.length;
+
+
+            // Find the neighboring pictures
+            const leftIndex =
+                (currentPhoto - 1 + photos.length) % photos.length;
+
+            const rightIndex =
+                (currentPhoto + 1) % photos.length;
+
+
+            // Start the transition
+            mainPhoto.classList.add("photo-exit");
+
+            setTimeout(function() {
+
+                // Change all three pictures
+                mainPhoto.src = photos[currentPhoto];
+
+                leftPhoto.src = photos[leftIndex];
+
+                rightPhoto.src = photos[rightIndex];
+
+
+                // Animate the new main picture
+                mainPhoto.classList.remove("photo-exit");
+
+                mainPhoto.classList.add("photo-enter");
+
+
+                setTimeout(function() {
+
+                    mainPhoto.classList.remove("photo-enter");
+
+                    isAnimating = false;
+
+                }, 550);
+
+            }, 250);
+
+        }
+
+    </script>
+
 </body>
 </html>
+```
